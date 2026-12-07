@@ -33,6 +33,7 @@ const data = {medications:[
   try {
     browser = await chromium.launch({headless:true,executablePath:process.env.CHROMIUM_PATH || (existsSync('/usr/bin/chromium') ? '/usr/bin/chromium' : undefined),args:['--no-sandbox']});
     const page = await browser.newPage({viewport:{width:320,height:720}});
+    page.setDefaultTimeout(5000);
     const errors = [];
     page.on('pageerror', error => errors.push(error.message));
     const url='http://127.0.0.1:' + server.address().port + prefix;

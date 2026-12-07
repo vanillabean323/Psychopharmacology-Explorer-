@@ -27,10 +27,10 @@
       <button type="button" id="reset" class="quiet">Reset filters</button>
     </div>
     <div class="field-grid">
-      <label class="search-field">Medication name or class<input type="search" id="query" placeholder="Search by generic or brand name" autocomplete="off"></label>
-      <label>Indication<select id="indication"><option value="">Any verified indication</option></select></label>
-      <label>Adverse effect<select id="effect"><option value="">Any adverse effect</option></select></label>
-      <label>Qualitative category<select id="level" disabled><option value="">Any documented category</option></select></label>
+      <label class="search-field"><span id="query-label">Medication name or class</span><input type="search" id="query" aria-labelledby="query-label" placeholder="Search by generic or brand name" autocomplete="off"></label>
+      <label><span id="indication-label">Indication</span><select id="indication" aria-labelledby="indication-label"><option value="">Any verified indication</option></select></label>
+      <label><span id="effect-label">Adverse effect</span><select id="effect" aria-labelledby="effect-label"><option value="">Any adverse effect</option></select></label>
+      <label><span id="level-label">Qualitative category</span><select id="level" aria-labelledby="level-label" disabled><option value="">Any documented category</option></select></label>
     </div>
     <p class="helper">Filters combine with AND. Unknown effects never count as low or absent risk. Effect categories are not numerical rankings.</p>
   </section>
