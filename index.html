@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#143c3a">
+  <title>Psychopharmacology Explorer | Alpha 0.1</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="apple-touch-icon" href="./app/icon-192.png">
+  <link rel="icon" href="./app/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./app/styles.css">
+  <script type="module" src="./app/app.mjs"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to explorer</a>
+<header class="masthead">
+  <div class="shell">
+    <div class="eyebrow">Educational reference <span>Alpha 0.1</span></div>
+    <h1>Psychopharmacology Explorer</h1>
+    <p>An unvalidated prototype for exploring and comparing medication evidence. Not a prescribing tool. Do not enter patient information.</p>
+  </div>
+</header>
+<main class="shell" id="main">
+  <section class="filters surface" aria-labelledby="filters-heading">
+    <div class="section-title">
+      <h2 id="filters-heading">Explore medications</h2>
+      <button type="button" id="reset" class="quiet">Reset filters</button>
+    </div>
+    <div class="field-grid">
+      <label class="search-field">Medication name or class<input type="search" id="query" placeholder="Search by generic or brand name" autocomplete="off"></label>
+      <label>Indication<select id="indication"><option value="">Any verified indication</option></select></label>
+      <label>Adverse effect<select id="effect"><option value="">Any adverse effect</option></select></label>
+      <label>Qualitative category<select id="level" disabled><option value="">Any documented category</option></select></label>
+    </div>
+    <p class="helper">Filters combine with AND. Unknown effects never count as low or absent risk. Effect categories are not numerical rankings.</p>
+  </section>
+  <section id="compare" class="surface" aria-labelledby="compare-heading">
+    <div class="section-title">
+      <h2 id="compare-heading">Compare medications</h2>
+      <button type="button" id="clear-comparison" class="quiet" disabled>Clear comparison</button>
+    </div>
+    <p id="compare-status" class="helper" role="status">Choose two or three medications to compare.</p>
+    <div id="compare-content" aria-label="Selected medication evidence"></div>
+  </section>
+  <section aria-labelledby="results-heading">
+    <div class="section-title">
+      <h2 id="results-heading">Medication results</h2>
+      <span id="result-count"></span>
+    </div>
+    <div id="catalog-status" role="status">Loading the evidence catalog…</div>
+    <div id="results" class="card-grid"></div>
+  </section>
+</main>
+<footer class="shell"><p>Verify all claims against the linked sources. Missing information does not imply a drug lacks an effect or indication.</p></footer>
+</body>
+</html>
