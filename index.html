@@ -29,19 +29,32 @@
     <div class="field-grid">
       <label class="search-field"><span id="query-label">Medication name or class</span><input type="search" id="query" aria-labelledby="query-label" placeholder="Search by generic or brand name" autocomplete="off"></label>
       <label><span id="indication-label">Indication</span><select id="indication" aria-labelledby="indication-label"><option value="">Any verified indication</option></select></label>
-      <label><span id="effect-label">Adverse effect</span><select id="effect" aria-labelledby="effect-label"><option value="">Any adverse effect</option></select></label>
-      <label><span id="level-label">Qualitative category</span><select id="level" aria-labelledby="level-label" disabled><option value="">Any documented category</option></select></label>
+      <label><span id="status-label">Indication status</span><select id="status" aria-labelledby="status-label">
+        <option value="">Any indication status</option>
+        <option value="fda-approved">FDA-approved</option>
+        <option value="off-label">Off-label</option>
+      </select></label>
     </div>
-    <p class="helper">Filters combine with AND. Unknown effects never count as low or absent risk. Effect categories are not numerical rankings.</p>
+    <details class="advanced">
+      <summary>More filters <span id="active-filters"></span></summary>
+      <div class="field-grid">
+        <label><span id="className-label">Medication class</span><select id="className" aria-labelledby="className-label"><option value="">Any class</option></select></label>
+        <label><span id="effect-label">Adverse effect</span><select id="effect" aria-labelledby="effect-label"><option value="">Any adverse effect</option></select></label>
+        <label><span id="level-label">Qualitative category</span><select id="level" aria-labelledby="level-label" disabled><option value="">Any documented category</option></select></label>
+        <label><span id="pharmacologyCategory-label">Pharmacology category</span><select id="pharmacologyCategory" aria-labelledby="pharmacologyCategory-label"><option value="">Any category</option></select></label>
+        <label><span id="target-label">Pharmacology target</span><select id="target" aria-labelledby="target-label"><option value="">Any target</option></select></label>
+      </div>
+      <p class="helper">Filters combine with AND. Qualitative categories describe documented effects. Missing evidence stays unknown.</p>
+    </details>
   </section>
-  <section id="compare" class="surface" aria-labelledby="compare-heading">
-    <div class="section-title">
-      <h2 id="compare-heading">Compare medications</h2>
-      <button type="button" id="clear-comparison" class="quiet" disabled>Clear comparison</button>
+  <aside id="selection" class="surface selection" aria-label="Comparison selection" hidden>
+    <p id="compare-status" class="helper" role="status"></p>
+    <ul id="selected-medications" aria-label="Selected medications"></ul>
+    <div class="selection-actions">
+      <a id="view-comparison" href="#compare-heading" hidden>View comparison</a>
+      <button type="button" id="clear-comparison" class="quiet">Clear comparison</button>
     </div>
-    <p id="compare-status" class="helper" role="status">Choose two or three medications to compare.</p>
-    <div id="compare-content" aria-label="Selected medication evidence"></div>
-  </section>
+  </aside>
   <section aria-labelledby="results-heading">
     <div class="section-title">
       <h2 id="results-heading">Medication results</h2>
@@ -49,6 +62,13 @@
     </div>
     <div id="catalog-status" role="status">Loading the evidence catalog…</div>
     <div id="results" class="card-grid"></div>
+    <button id="show-more" type="button" class="quiet" hidden>Show more medications</button>
+  </section>
+  <section id="compare" class="surface" aria-labelledby="compare-heading" hidden>
+    <h2 id="compare-heading" tabindex="-1">Compare medications</h2>
+    <label><span id="compare-indication-label">Comparison indication</span><select id="compare-indication" aria-labelledby="compare-indication-label"><option value="">All documented indications</option></select></label>
+    <p class="helper">Scroll the table across to see all medications. Each entry can be expanded to see its evidence.</p>
+    <div id="compare-content" role="region" tabindex="0" aria-label="Selected medication evidence"></div>
   </section>
 </main>
 <footer class="shell"><p>Verify all claims against the linked sources. Missing information does not imply a drug lacks an effect or indication.</p></footer>
